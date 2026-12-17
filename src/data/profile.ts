@@ -19,22 +19,11 @@ export interface ProfileConfig {
   currentCompany: string;
   previousCompany: string;
   location: string;
+  phoneDisplay: string;
+  whatsappNumber: string;
   linkedinUrl: string;
-  /**
-   * Set to a verified file path inside /public (e.g. "/resume/Suraj-Verma-Resume.pdf")
-   * once an official resume file is added. When null, the download button stays hidden.
-   */
   resumeUrl: string | null;
-  /**
-   * Optional verified domain for canonical SEO tags (e.g. "https://surajverma.in").
-   * Keep null until the production domain is confirmed.
-   */
   siteUrl: string | null;
-  /**
-   * Optional form backend endpoint (e.g. Formspree, Resend API route).
-   * Keep null when no backend is configured; the UI will validate inputs and display setup guidance.
-   */
-  contactFormEndpoint: string | null;
   hero: {
     eyebrow: string;
     heading: string;
@@ -76,10 +65,11 @@ export const profileData: ProfileConfig = {
   currentCompany: "Aisshpra Gems and Jewels",
   previousCompany: "Master Mobile",
   location: "Gorakhpur, Uttar Pradesh, India",
+  phoneDisplay: "+91 63886 06152",
+  whatsappNumber: "916388606152",
   linkedinUrl: "https://www.linkedin.com/in/suraj-verma-079245166",
   resumeUrl: null,
   siteUrl: null,
-  contactFormEndpoint: null,
   hero: {
     eyebrow: "BUSINESS OPERATIONS • ANALYTICS • INTELLIGENCE",
     heading: "SURAJ VERMA.",
@@ -113,7 +103,7 @@ export const profileData: ProfileConfig = {
     supportingCopy:
       "Open to meaningful professional conversations, knowledge exchange, and opportunities to collaborate across business operations, analytics, and commercial management.",
     closingStatement:
-      "Direct professional inquiries are best initiated through LinkedIn.",
+      "Direct inquiries can be sent directly via WhatsApp or LinkedIn.",
   },
   navigation: [
     { id: "home", label: "Home", href: "#home" },
