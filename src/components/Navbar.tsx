@@ -8,6 +8,29 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isChocolateTheme, setIsChocolateTheme] = useState(false);
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("sv-portfolio-theme");
+    if (savedTheme === "chocolate") {
+      document.documentElement.setAttribute("data-theme", "chocolate");
+      setIsChocolateTheme(true);
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    setIsChocolateTheme((prev) => {
+      const next = !prev;
+      if (next) {
+        document.documentElement.setAttribute("data-theme", "chocolate");
+        window.localStorage.setItem("sv-portfolio-theme", "chocolate");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        window.localStorage.setItem("sv-portfolio-theme", "dark");
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -101,7 +124,7 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <a
               href={profileData.linkedinUrl}
               target="_blank"
@@ -124,6 +147,50 @@ export function Navbar() {
                 />
               </svg>
             </a>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-pressed={isChocolateTheme}
+              aria-label={
+                isChocolateTheme
+                  ? "Switch back to dark monochrome theme"
+                  : "Switch to white and chocolate theme"
+              }
+              title={
+                isChocolateTheme
+                  ? "Switch to Dark Theme"
+                  : "Switch to White & Chocolate Theme"
+              }
+              className={[
+                "flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+                isChocolateTheme
+                  ? "border-ink bg-ink text-obsidian shadow-sm"
+                  : "border-hairline bg-charcoal text-ink hover:border-ink",
+              ].join(" ")}
+            >
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <path
+                  d="M12 2.5V5M12 19V21.5M4.93 4.93L6.7 6.7M17.3 17.3L19.07 19.07M2.5 12H5M19 12H21.5M4.93 19.07L6.7 17.3M17.3 6.7L19.07 4.93"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
 
             <button
               type="button"
