@@ -137,13 +137,13 @@ export const profileData: ProfileConfig = {
   },
   images: {
     hero: {
-      src: "/images/suraj-profile.jpg",
+      src: "/images/%20suraj-profile.jpg",
       alt: "Suraj Verma — Business Operations and MIS Analyst executive portrait",
       caption: "Suraj Verma — Business Operations & MIS Analyst",
       fallbackLabel: "EXECUTIVE PORTRAIT",
     },
     about: {
-      src: "/images/suraj-work.jpg",
+      src: "/images/%20suraj-work.jpg",
       alt: "Suraj Verma working on retail analytics and MIS reporting",
       caption: "Structured reporting & operational coordination",
       fallbackLabel: "OPERATIONAL PROFILE",
