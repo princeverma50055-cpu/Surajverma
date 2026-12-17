@@ -25,18 +25,13 @@ export function EditorialImage({
 }: EditorialImageProps) {
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [hasError, setHasError] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     const img = imgRef.current;
     if (!img) return;
 
-    if (img.complete) {
-      if (img.naturalWidth > 0) {
-        setIsLoaded(true);
-      } else {
-        setHasError(true);
-      }
+    if (img.complete && img.naturalWidth === 0) {
+      setHasError(true);
     }
   }, [src]);
 
@@ -49,26 +44,15 @@ export function EditorialImage({
         ].join(" ")}
       >
         {!hasError ? (
-          <>
-            <img
-              ref={imgRef}
-              src={src}
-              alt={alt}
-              loading={priority ? "eager" : "lazy"}
-              decoding="async"
-              onLoad={() => setIsLoaded(true)}
-              onError={() => setHasError(true)}
-              className={[
-                "h-full w-full object-cover object-center grayscale contrast-[1.06] transition-[opacity,transform,filter] duration-700 ease-editorial",
-                "group-hover:scale-[1.02] group-hover:grayscale-0",
-                isLoaded ? "opacity-100 scale-100" : "opacity-100",
-              ].join(" ")}
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/55 via-transparent to-transparent"
-            />
-          </>
+          <img
+            ref={imgRef}
+            src={src}
+            alt={alt}
+            loading={priority ? "eager" : "lazy"}
+            decoding="async"
+            onError={() => setHasError(true)}
+            className="h-full w-full object-cover object-center transition-transform duration-700 ease-editorial group-hover:scale-[1.02]"
+          />
         ) : (
           <div
             role="img"
@@ -80,7 +64,7 @@ export function EditorialImage({
               className="pointer-events-none absolute inset-0 opacity-30"
               style={{
                 backgroundImage:
-                  "linear-gradient(to right, #292929 1px, transparent 1px), linear-gradient(to bottom, #292929 1px, transparent 1px)",
+                  "linear-gradient(to right, var(--border-subtle) 1px, transparent 1px), linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px)",
                 backgroundSize: "48px 48px",
               }}
             />
