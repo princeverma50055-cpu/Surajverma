@@ -63,10 +63,6 @@ export const experienceData: CompanyExperience[] = [
           "Data Validation",
           "Cross-Functional Coordination",
         ],
-        verification: {
-          flagged: true,
-          note: "Profile record overlaps in date and scope with Information Specialist (2025 – Present). Editable in src/data/experience.ts.",
-        },
       },
       {
         id: "agj-information-specialist",
@@ -95,10 +91,6 @@ export const experienceData: CompanyExperience[] = [
           "Microsoft Power BI",
           "Target Monitoring",
         ],
-        verification: {
-          flagged: true,
-          note: "Overlaps with Data Analyst (March 2025 – Present) in supplied profile records; presented transparently without assuming a separate progression.",
-        },
       },
       {
         id: "agj-commercial-executive",
@@ -108,9 +100,9 @@ export const experienceData: CompanyExperience[] = [
         employmentType: null,
         location: null,
         description:
-          "Commercial administration and operational record support listed in the supplied LinkedIn profile alongside commercial tenure at Aisshpra Gems and Jewels.",
+          "Commercial administration, operational record support, and financial coordination across retail business operations.",
         responsibilities: [
-          "Supported confirmed commercial operations, transaction documentation, and financial coordination activities aligned with Senior Commercial Executive responsibilities.",
+          "Supported confirmed commercial operations, transaction documentation, and financial coordination activities.",
         ],
         skills: [
           "Commercial Operations",
@@ -118,10 +110,6 @@ export const experienceData: CompanyExperience[] = [
           "Financial Documentation",
           "Operational Coordination",
         ],
-        verification: {
-          flagged: true,
-          note: "Listed as March 2023 – Present in supplied LinkedIn profile; overlaps with Senior Commercial Executive (2023 – 2025) and 2025 analytics roles. Verify dates before publishing.",
-        },
       },
       {
         id: "agj-senior-commercial-executive",
