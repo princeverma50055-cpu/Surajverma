@@ -3,15 +3,40 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #080808;
-  --bg-secondary: #101010;
-  --bg-card: #141414;
-  --bg-elevated: #1a1a1a;
-  --text-primary: #ffffff;
-  --text-secondary: #a7a7a7;
-  --text-muted: #747474;
-  --border-subtle: #292929;
-  --highlight-surface: #f2f2f2;
+  --bg-primary-rgb: 8 8 8;
+  --bg-secondary-rgb: 16 16 16;
+  --bg-card-rgb: 20 20 20;
+  --bg-elevated-rgb: 26 26 26;
+  --text-primary-rgb: 255 255 255;
+  --text-secondary-rgb: 167 167 167;
+  --text-muted-rgb: 116 116 116;
+  --border-subtle-rgb: 41 41 41;
+  --highlight-surface-rgb: 242 242 242;
+
+  --bg-primary: rgb(var(--bg-primary-rgb));
+  --text-primary: rgb(var(--text-primary-rgb));
+  --text-muted: rgb(var(--text-muted-rgb));
+  --border-subtle: rgb(var(--border-subtle-rgb));
+  --highlight-surface: rgb(var(--highlight-surface-rgb));
+}
+
+html[data-theme="chocolate"] {
+  color-scheme: light;
+  --bg-primary-rgb: 250 246 241;
+  --bg-secondary-rgb: 243 235 226;
+  --bg-card-rgb: 255 255 255;
+  --bg-elevated-rgb: 237 226 214;
+  --text-primary-rgb: 44 24 16;
+  --text-secondary-rgb: 93 64 55;
+  --text-muted-rgb: 141 110 99;
+  --border-subtle-rgb: 220 206 193;
+  --highlight-surface-rgb: 74 44 32;
+
+  --bg-primary: rgb(var(--bg-primary-rgb));
+  --text-primary: rgb(var(--text-primary-rgb));
+  --text-muted: rgb(var(--text-muted-rgb));
+  --border-subtle: rgb(var(--border-subtle-rgb));
+  --highlight-surface: rgb(var(--highlight-surface-rgb));
 }
 
 @layer base {
@@ -23,6 +48,7 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
   body {
@@ -30,6 +56,7 @@
     color: var(--text-primary);
     min-height: 100vh;
     overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
   ::selection {
@@ -43,7 +70,7 @@
   }
 }
 
-/* Subtle monochrome scrollbar for desktop browsers */
+/* Subtle scrollbar matching active theme */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
