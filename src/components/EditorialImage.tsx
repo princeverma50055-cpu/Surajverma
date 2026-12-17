@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 interface EditorialImageProps {
   src: string;
@@ -23,8 +23,22 @@ export function EditorialImage({
   priority = false,
   className = "",
 }: EditorialImageProps) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img) return;
+
+    if (img.complete) {
+      if (img.naturalWidth > 0) {
+        setIsLoaded(true);
+      } else {
+        setHasError(true);
+      }
+    }
+  }, [src]);
 
   return (
     <figure className={["group relative w-full", className].filter(Boolean).join(" ")}>
@@ -37,24 +51,19 @@ export function EditorialImage({
         {!hasError ? (
           <>
             <img
+              ref={imgRef}
               src={src}
               alt={alt}
               loading={priority ? "eager" : "lazy"}
-              decoding={priority ? "sync" : "async"}
+              decoding="async"
               onLoad={() => setIsLoaded(true)}
               onError={() => setHasError(true)}
               className={[
-                "h-full w-full object-cover object-center grayscale contrast-[1.06] transition-[opacity,transform,filter] duration-1000 ease-editorial",
+                "h-full w-full object-cover object-center grayscale contrast-[1.06] transition-[opacity,transform,filter] duration-700 ease-editorial",
                 "group-hover:scale-[1.02] group-hover:grayscale-0",
-                isLoaded ? "opacity-100 scale-100" : "opacity-0 scale-[1.03]",
+                isLoaded ? "opacity-100 scale-100" : "opacity-100",
               ].join(" ")}
             />
-            {!isLoaded ? (
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-charcoal animate-pulse"
-              />
-            ) : null}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/55 via-transparent to-transparent"
@@ -91,9 +100,6 @@ export function EditorialImage({
               </div>
               <p className="mt-5 font-display text-xs uppercase tracking-eyebrow text-silver">
                 Suraj Verma
-              </p>
-              <p className="mt-2 max-w-[220px] text-[11px] leading-relaxed text-muted">
-                Portrait asset configured at {src}
               </p>
             </div>
 
