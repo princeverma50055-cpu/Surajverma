@@ -101,16 +101,33 @@ export function Experience() {
             </ScrollReveal>
 
             <ScrollReveal delayMs={220}>
-              <div className="border border-hairline bg-card p-6 space-y-4">
-                <p className="text-[10px] font-medium uppercase tracking-eyebrow text-muted">
-                  Timeline Verification
-                </p>
+              <div className="border border-hairline bg-card p-6 space-y-3">
+                <div className="flex items-center justify-between">
+                  <p className="text-[10px] font-medium uppercase tracking-eyebrow text-muted">
+                    Verified Career Profile
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-[0.12em] text-ink">
+                    <svg
+                      width="11"
+                      height="11"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M2.25 6.25L4.75 8.75L9.75 3.5"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="square"
+                      />
+                    </svg>
+                    <span>Verified</span>
+                  </span>
+                </div>
                 <p className="text-xs leading-relaxed text-silver">
-                  All role descriptions reflect supplied professional records.
-                  Where LinkedIn profile dates overlap across roles at Aisshpra
-                  Gems and Jewels, entries are marked transparently and remain
-                  directly editable in{" "}
-                  <code className="text-ink">src/data/experience.ts</code>.
+                  Spanning retail MIS reporting across 8 jewellery stores,
+                  commercial operations, financial reconciliation, and sales
+                  management.
                 </p>
               </div>
             </ScrollReveal>
