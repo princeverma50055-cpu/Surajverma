@@ -9,15 +9,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: "#080808",
-        charcoal: "#101010",
-        card: "#141414",
-        elevated: "#1A1A1A",
-        ink: "#FFFFFF",
-        silver: "#A7A7A7",
-        muted: "#747474",
-        hairline: "#292929",
-        highlight: "#F2F2F2",
+        obsidian: "rgb(var(--bg-primary-rgb) / <alpha-value>)",
+        charcoal: "rgb(var(--bg-secondary-rgb) / <alpha-value>)",
+        card: "rgb(var(--bg-card-rgb) / <alpha-value>)",
+        elevated: "rgb(var(--bg-elevated-rgb) / <alpha-value>)",
+        ink: "rgb(var(--text-primary-rgb) / <alpha-value>)",
+        silver: "rgb(var(--text-secondary-rgb) / <alpha-value>)",
+        muted: "rgb(var(--text-muted-rgb) / <alpha-value>)",
+        hairline: "rgb(var(--border-subtle-rgb) / <alpha-value>)",
+        highlight: "rgb(var(--highlight-surface-rgb) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "-apple-system", "sans-serif"],
