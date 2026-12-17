@@ -27,17 +27,26 @@ const initialValues: ContactFormValues = {
 };
 
 export function Contact() {
-  const { contact, fullName, identity, location, linkedinUrl, contactFormEndpoint } =
-    profileData;
+  const {
+    contact,
+    fullName,
+    identity,
+    location,
+    phoneDisplay,
+    whatsappNumber,
+    linkedinUrl,
+  } = profileData;
 
   const [values, setValues] = useState<ContactFormValues>(initialValues);
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
-  const [statusKind, setStatusKind] = useState<"info" | "success" | "error" | null>(
+  const [statusKind, setStatusKind] = useState<"success" | "error" | null>(
     null
   );
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const directWhatsappUrl = "https://wa.me/" + whatsappNumber;
+  const telHref = "tel:+" + whatsappNumber;
 
   const validate = (form: ContactFormValues): ContactFormErrors => {
     const nextErrors: ContactFormErrors = {};
@@ -67,53 +76,38 @@ export function Contact() {
     }
   };
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const validationErrors = validate(values);
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) {
       setStatusKind("error");
-      setStatusMessage("Please review the highlighted fields before continuing.");
+      setStatusMessage("Please review the highlighted fields before sending.");
       return;
     }
 
-    if (!contactFormEndpoint) {
-      setStatusKind("info");
-      setStatusMessage(
-        "Your details passed validation. Direct form delivery is not yet connected to a backend endpoint — configure contactFormEndpoint in src/data/profile.ts or reach out directly via LinkedIn."
-      );
-      return;
-    }
+    const formattedText = [
+      "Hello Suraj,",
+      "",
+      "Name: " + values.name.trim(),
+      "Email: " + values.email.trim(),
+      "Subject: " + values.subject.trim(),
+      "Message: " + values.message.trim(),
+    ].join("\n");
 
-    setIsSubmitting(true);
-    setStatusMessage(null);
+    const whatsappUrl =
+      "https://wa.me/" +
+      whatsappNumber +
+      "?text=" +
+      encodeURIComponent(formattedText);
 
-    try {
-      const response = await fetch(contactFormEndpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(values),
-      });
-
-      if (!response.ok) {
-        throw new Error("Submission failed");
-      }
-
-      setValues(initialValues);
-      setStatusKind("success");
-      setStatusMessage("Thank you. Your inquiry has been transmitted.");
-    } catch {
-      setStatusKind("error");
-      setStatusMessage(
-        "Unable to deliver the message right now. Please connect via LinkedIn instead."
-      );
-    } finally {
-      setIsSubmitting(false);
-    }
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    setValues(initialValues);
+    setStatusKind("success");
+    setStatusMessage(
+      "Opening WhatsApp to send your inquiry directly to " + phoneDisplay + "."
+    );
   };
 
   const handleCopyProfileLink = async () => {
@@ -158,12 +152,47 @@ export function Contact() {
                 <p className="mt-1 text-sm text-muted">{location}</p>
               </div>
 
+              <div className="border-t border-hairline pt-5">
+                <p className="text-[10px] font-medium uppercase tracking-eyebrow text-muted">
+                  Phone &amp; WhatsApp
+                </p>
+                <a
+                  href={telHref}
+                  className="mt-2 inline-block font-display text-lg font-medium tracking-wide text-ink transition-opacity hover:opacity-80"
+                >
+                  {phoneDisplay}
+                </a>
+              </div>
+
               <div className="border-t border-hairline pt-6 space-y-3">
+                <a
+                  href={directWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-between border border-ink bg-ink px-5 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-obsidian transition-colors hover:bg-highlight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                >
+                  <span>Message on WhatsApp</span>
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="square"
+                    />
+                  </svg>
+                </a>
+
                 <a
                   href={linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-between border border-ink bg-ink px-5 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-obsidian transition-colors hover:bg-highlight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  className="flex w-full items-center justify-between border border-hairline bg-charcoal px-5 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   <span>Connect on LinkedIn</span>
                   <svg
@@ -230,11 +259,9 @@ export function Contact() {
                 <p className="font-display text-base font-medium text-ink">
                   Send an Inquiry
                 </p>
-                {!contactFormEndpoint ? (
-                  <span className="text-[10px] uppercase tracking-eyebrow text-muted">
-                    Frontend Validation Mode
-                  </span>
-                ) : null}
+                <span className="text-[10px] uppercase tracking-eyebrow text-muted">
+                  Direct via WhatsApp
+                </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -347,22 +374,28 @@ export function Contact() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                 <button
                   type="submit"
-                  disabled={isSubmitting}
-                  className="inline-flex items-center justify-center border border-ink bg-ink px-7 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-obsidian transition-colors hover:bg-highlight disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  className="inline-flex items-center justify-center gap-2.5 border border-ink bg-ink px-7 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-obsidian transition-colors hover:bg-highlight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
-                  {isSubmitting
-                    ? "Sending..."
-                    : contactFormEndpoint
-                      ? "Send Message"
-                      : "Validate Inquiry"}
+                  <span>Send via WhatsApp</span>
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="square"
+                    />
+                  </svg>
                 </button>
 
-                {!contactFormEndpoint ? (
-                  <p className="text-[11px] text-muted">
-                    Backend endpoint not configured — connects cleanly once{" "}
-                    <code className="text-silver">contactFormEndpoint</code> is set.
-                  </p>
-                ) : null}
+                <p className="text-[11px] text-muted">
+                  Sends directly to {phoneDisplay} on WhatsApp.
+                </p>
               </div>
             </form>
           </ScrollReveal>
