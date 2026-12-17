@@ -18,7 +18,7 @@ export function Education() {
         <SectionHeading
           eyebrow={educationSectionMeta.eyebrow}
           heading={educationSectionMeta.heading}
-          description="Commerce and business analytics academic records aligned with commercial management and data-oriented operations."
+          description="Commerce and business analytics academic credentials aligned with commercial management and data-oriented operations."
           align="split"
         />
 
@@ -42,13 +42,27 @@ export function Education() {
                       <span className="font-display text-xs font-medium text-muted">
                         {indexLabel}
                       </span>
-                      <div className="flex flex-wrap items-center justify-end gap-2">
+                      <div className="flex flex-wrap items-center justify-end gap-2.5">
                         <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-silver">
                           {entry.dateOrStatus}
                         </span>
-                        {entry.verificationStatus === "needs_verification" ? (
-                          <span className="border border-hairline bg-charcoal px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
-                            Verify Record
+                        {entry.verificationStatus === "verified" ? (
+                          <span className="inline-flex items-center gap-1.5 border border-ink/35 bg-elevated px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-ink">
+                            <svg
+                              width="11"
+                              height="11"
+                              viewBox="0 0 12 12"
+                              fill="none"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M2.25 6.25L4.75 8.75L9.75 3.5"
+                                stroke="currentColor"
+                                strokeWidth="1.6"
+                                strokeLinecap="square"
+                              />
+                            </svg>
+                            <span>Verified</span>
                           </span>
                         ) : null}
                       </div>
@@ -68,25 +82,11 @@ export function Education() {
                       </p>
                     ) : null}
                   </div>
-
-                  {entry.verificationNote ? (
-                    <p className="mt-6 border-t border-hairline/70 pt-4 text-xs leading-relaxed text-muted">
-                      {entry.verificationNote}
-                    </p>
-                  ) : null}
                 </article>
               </ScrollReveal>
             );
           })}
         </div>
-
-        <ScrollReveal delayMs={240} className="mt-8">
-          <div className="border border-hairline bg-charcoal px-5 py-4">
-            <p className="text-xs leading-relaxed text-muted">
-              {educationSectionMeta.verificationDisclaimer}
-            </p>
-          </div>
-        </ScrollReveal>
       </div>
     </section>
   );
